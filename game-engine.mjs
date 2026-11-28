@@ -77,7 +77,7 @@ export function createGame({ random = Math.random, rows = 20, columns = 10 } = {
         board: board.map(row => row.slice()),
         piece: piece && { type: piece.type, cells: cells(piece) },
         next,
-        score: lines * 90,
+        score: lines * 100,
         lines,
         level: 1 + Math.floor(lines / 10),
         gameOver,
