@@ -143,6 +143,15 @@ test('a colliding spawn ends the game and every action leaves the final state un
   }
 });
 
+test('a single full row earns exactly 100 points', () => {
+  const game = createGame({ random: () => 0, rows: 4, columns: 4 });
+  game.hardDrop();
+  const state = game.snapshot();
+  assert.deepEqual(state.board, emptyBoard(4, 4));
+  assert.equal(state.lines, 1);
+  assert.equal(state.score, 100);
+});
+
 test('mutating a snapshot cannot mutate the board, active piece, or game metadata', () => {
   const game = createGame({ random: onlyO });
   game.hardDrop();
