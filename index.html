@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#13231f">
+  <title>Block Stack</title>
+  <link rel="stylesheet" href="./game.css">
+  <script type="module" src="./game-ui.mjs"></script>
+</head>
+<body>
+  <main class="game">
+    <header>
+      <h1>Block<br> Stack<span>.</span></h1>
+    </header>
+    <section id="well" class="well" aria-label="Playfield" tabindex="-1">
+      <div id="board" class="board" aria-hidden="true"></div>
+      <div id="overlay" class="overlay"><p id="status" role="status">Ready to stack</p></div>
+    </section>
+    <aside class="dashboard" aria-label="Game information">
+      <dl class="stats">
+        <div><dt>Score</dt><dd id="score">0</dd></div>
+        <div><dt>Lines</dt><dd id="lines">0</dd></div>
+        <div><dt>Level</dt><dd id="level">1</dd></div>
+      </dl>
+      <section class="next">
+        <h2>Next</h2>
+        <div id="preview" class="preview" role="img" aria-label="No next piece"></div>
+      </section>
+      <button id="start" class="start" type="button">Play</button>
+    </aside>
+    <section class="controls" aria-label="Game controls">
+      <button type="button" data-action="left"><kbd>←</kbd> Left</button>
+      <button type="button" data-action="rotate"><kbd>↑</kbd> Rotate</button>
+      <button type="button" data-action="right"><kbd>→</kbd> Right</button>
+      <button type="button" data-action="down"><kbd>↓</kbd> Step</button>
+      <button type="button" data-action="drop"><kbd>Space</kbd> Drop</button>
+      <button id="pause" type="button" data-action="pause" aria-pressed="false"><kbd>P</kbd> <span>Pause</span></button>
+    </section>
+  </main>
+</body>
+</html>

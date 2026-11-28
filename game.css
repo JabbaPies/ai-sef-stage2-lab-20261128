@@ -1,0 +1,190 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #eff5e6;
+  background: #13231f;
+  --accent: #e6fa8b;
+  --muted: #b0c3b6;
+  --panel: #1b3029;
+  --edge: #3c584e;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  padding: clamp(12px, 3vw, 32px);
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at 50% 20%, #294439, transparent 72%);
+}
+
+.game {
+  --board-width: clamp(190px, calc((100dvh - 120px) / 2), 305px);
+  display: grid;
+  grid-template-columns: var(--board-width) minmax(140px, 176px);
+  grid-template-rows: auto auto 1fr;
+  grid-template-areas: "well title" "well dash" "well controls";
+  align-items: start;
+  gap: 12px 18px;
+}
+
+header { grid-area: title; }
+
+h1 {
+  margin: 0;
+  font-size: clamp(2rem, 6vw, 3.55rem);
+  font-weight: 900;
+  line-height: .84;
+  letter-spacing: -.075em;
+}
+
+h1 span { color: var(--accent); }
+
+.well {
+  grid-area: well;
+  position: relative;
+  padding: 5px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: #0b1714;
+  box-shadow: 0 12px 32px #06110d80;
+}
+
+.board {
+  display: grid;
+  grid-template: repeat(20, minmax(0, 1fr)) / repeat(10, minmax(0, 1fr));
+  aspect-ratio: 1 / 2;
+  gap: 1px;
+}
+
+.board > div { background: #1b2e27; border-radius: 2px; }
+
+.board > [data-piece]:not([data-piece=""]),
+.preview > [data-piece] {
+  background: var(--tile);
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px #ffffff22, inset 0 -3px #00000024;
+}
+
+[data-piece="I"] { --tile: #6ddfd7; }
+[data-piece="O"] { --tile: #f4d673; }
+[data-piece="T"] { --tile: #bb9df6; }
+[data-piece="S"] { --tile: #ace778; }
+[data-piece="Z"] { --tile: #fa8b95; }
+[data-piece="J"] { --tile: #88b6f8; }
+[data-piece="L"] { --tile: #ffad71; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: inherit;
+  background: #0b1714b8;
+}
+
+.overlay[hidden] { display: none; }
+
+.overlay p {
+  margin: 8px;
+  padding: 8px 12px;
+  border: 1px solid var(--edge);
+  border-radius: 6px;
+  background: #13231f;
+  color: var(--accent);
+  text-align: center;
+  font-weight: 750;
+}
+
+.dashboard { grid-area: dash; display: grid; gap: 8px; }
+
+.stats, .next {
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.stats div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 4px;
+}
+
+dt, h2 {
+  margin: 0;
+  color: var(--muted);
+  font-size: .69rem;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+dd { margin: 0; font-weight: 750; font-variant-numeric: tabular-nums; }
+
+.preview {
+  --preview-cell: 14px;
+  display: grid;
+  min-height: 34px;
+  grid-auto-rows: var(--preview-cell);
+  place-content: center;
+  gap: 2px;
+}
+
+button {
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px;
+  border: 1px solid var(--edge);
+  border-radius: 8px;
+  background: var(--panel);
+  color: inherit;
+  font: inherit;
+  font-size: .76rem;
+  font-weight: 650;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+button:hover { border-color: var(--accent); }
+button:active { translate: 0 1px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.start {
+  background: var(--accent);
+  color: #18271b;
+  font-size: .95rem;
+  font-weight: 800;
+}
+
+.controls {
+  grid-area: controls;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+kbd {
+  display: block;
+  color: var(--accent);
+  font: inherit;
+}
+
+@media (max-width: 510px) {
+  .game {
+    width: min(100%, 390px);
+    grid-template-columns: minmax(0, 1fr) clamp(89px, 25vw, 124px);
+    grid-template-rows: auto auto auto;
+    grid-template-areas: "title title" "well dash" "controls controls";
+    gap: 9px;
+  }
+
+  h1 { line-height: 1; }
+  h1 br { display: none; }
+  .well { width: min(100%, clamp(146px, calc((100dvh - 194px) / 2), 250px)); justify-self: end; }
+  .controls { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
